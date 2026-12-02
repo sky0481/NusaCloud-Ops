@@ -68,6 +68,8 @@ Jangan pernah memasukkan `service_role` key atau kredensial rahasia ke variabel 
 
 File `vercel.json` mengarahkan semua rute aplikasi ke `index.html` dan mengatur beberapa security headers.
 
+#### ini link demo nya [nusacloud-ops](https://nusa-cloud-ops.vercel.app/)
+
 ## Akun demo
 
 Halaman login menyediakan preset **Admin Pusat** dan **Kepala Cabang Kemang**. Pilih salah satu preset untuk mengisi kredensial demo. Kredensial demo tertanam di aplikasi untuk keperluan demonstrasi; jangan gunakan sebagai akun production.
