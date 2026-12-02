@@ -1,36 +1,77 @@
-# NusaCloud Ops — PT Kopi Nusantara Jaya (Final Cloud App)
+# NusaCloud Ops
 
-Aplikasi web operasional multi-cabang berbasis Cloud Computing untuk tugas akhir mata kuliah **Cloud Computing**.  
-Selaras 100% dengan proposal studi kasus **PT Kopi Nusantara Jaya**.
+Portal operasional multi-cabang untuk studi kasus PT Kopi Nusantara Jaya. Aplikasi menyediakan dashboard ringkasan, pengelolaan cabang, stok, penjualan, audit log, dan tampilan arsitektur cloud.
 
-## Fitur Final
-1. **IAM & RBAC (Role-Based Access Control)**
-   - **Admin Pusat** (`admin@kopinusantara.co.id` / `nusacloud2026`): akses penuh seluruh cabang, master outlet, stok, penjualan, dan audit log.
-   - **Kepala Cabang Kemang** (`kemang@kopinusantara.co.id` / `cabang123`): akses terbatas khusus cabang Kemang; master cabang bersifat read-only.
-2. **Executive Cloud Dashboard** — 4 KPI Cards, *Top Performing Outlet*, 2 grafik Recharts (*Bar Chart* & *Area Chart*), alert stok kritis, ringkasan aktivitas terbaru, serta **Export Executive Summary PDF** & **Excel**.
-3. **CRUD Cabang Outlet** — Tambah, edit, hapus, cari, dan filter status cabang (khusus Admin Pusat) dengan dialog konfirmasi dan validasi kode unik.
-4. **CRUD Stok & Gudang** — Tambah, edit, hapus, tombol cepat `+/-` stok, tombol `+10 Restock` otomatis untuk stok kritis, serta Export PDF & Excel.
-5. **CRUD Laporan Penjualan** — Input/edit/hapus omzet harian, kalkulasi otomatis rata-rata per order, filter cabang & rentang tanggal, serta Export PDF & Excel (`.xlsx`).
-6. **Audit Log Aktivitas** — Mencatat setiap aksi `LOGIN`, `CREATE`, `UPDATE`, `DELETE`, dan `EXPORT` secara real-time.
-7. **Dual-Mode Cloud**:
-   - **Demo Cloud Mode**: langsung jalan tanpa setup database.
-   - **Supabase Cloud Mode**: terhubung ke **Managed Cloud PostgreSQL (Supabase)**.
+> **URL aplikasi:** tambahkan URL production Vercel di sini setelah deployment.
 
-## Menjalankan di Lokal
+## Fitur
+
+- **Dashboard:** ringkasan KPI, performa cabang, tren penjualan, dan peringatan stok minimum.
+- **Cabang:** tambah, ubah, hapus, cari, dan filter data cabang. Pengelolaan ini tersedia untuk peran Admin Pusat di antarmuka.
+- **Stok:** kelola inventaris per cabang, sesuaikan jumlah stok, dan ekspor laporan.
+- **Penjualan:** kelola laporan harian, filter berdasarkan cabang dan tanggal, serta ekspor laporan.
+- **Audit log:** tampilkan aktivitas login, perubahan data, dan ekspor.
+- **Mode data:** gunakan data demo di browser tanpa konfigurasi, atau hubungkan aplikasi ke Supabase.
+- **Ekspor:** unduh ringkasan dan laporan dalam format PDF atau Excel sesuai halaman.
+
+## Teknologi
+
+- React 18, TypeScript, Vite, dan Tailwind CSS
+- Supabase PostgreSQL sebagai penyimpanan cloud opsional
+- Recharts untuk grafik, jsPDF untuk PDF, dan SheetJS untuk Excel
+- Vercel untuk hosting; konfigurasi rewrite dan security headers ada di `vercel.json`
+
+## Menjalankan secara lokal
+
+Persyaratan: Node.js dan npm.
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Deploy Live ke Cloud (Supabase + Vercel)
-1. **Database Cloud (Supabase):**
-   - Buat project gratis di [supabase.com](https://supabase.com).
-   - Buka **SQL Editor**, lalu paste & jalankan seluruh isi `supabase/schema.sql`.
-   - Salin `Project URL` dan `anon public key` dari **Project Settings → API**.
-2. **Hosting & CDN (Vercel):**
-   - Push folder project ini ke repository GitHub kamu.
-   - Import repository di [vercel.com](https://vercel.com) (Framework Preset: **Vite**).
-   - Tambahkan Environment Variables:
-     - `VITE_SUPABASE_URL`
-     - `VITE_SUPABASE_ANON_KEY`
-   - Klik **Deploy** — aplikasi langsung live dengan HTTPS, CDN global, dan security headers (`vercel.json`).
+Buka URL lokal yang ditampilkan Vite di terminal. Untuk memeriksa build production:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Konfigurasi Supabase
+
+Tanpa environment variable Supabase, aplikasi memakai data demo yang disimpan di `localStorage` browser. Data ini hanya tersedia pada browser dan perangkat yang sama.
+
+Untuk memakai Supabase:
+
+1. Buat project di [Supabase](https://supabase.com).
+2. Jalankan seluruh isi `supabase/schema.sql` melalui **SQL Editor** pada dashboard Supabase. Skrip membuat tabel, policy, dan data contoh.
+3. Ambil **Project URL** dan **anon/public key** dari pengaturan API project.
+4. Buat file `.env.local` di root project:
+
+   ```dotenv
+   VITE_SUPABASE_URL=https://your-project.supabase.co
+   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+   ```
+
+5. Jalankan ulang server lokal. Saat deploy ke Vercel, atur kedua variabel tersebut di **Project Settings → Environment Variables**, lalu jalankan deployment baru.
+
+Jangan pernah memasukkan `service_role` key atau kredensial rahasia ke variabel `VITE_*`; variabel dengan awalan tersebut disertakan dalam bundle browser.
+
+## Deploy ke Vercel
+
+1. Push repository ke GitHub dan import repository tersebut di [Vercel](https://vercel.com).
+2. Pilih preset **Vite**. Build command adalah `npm run build`; output directory adalah `dist`.
+3. Tambahkan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` jika menggunakan Supabase. Keduanya tidak diperlukan untuk mode demo.
+4. Deploy, kemudian buka URL production dari Vercel dan uji login demo, dashboard, navigasi, serta fungsi yang digunakan.
+5. Jika memakai Supabase, verifikasi pembacaan dan perubahan data di project database yang benar.
+6. Ganti URL placeholder di bagian atas README dengan URL production yang diberikan Vercel.
+
+File `vercel.json` mengarahkan semua rute aplikasi ke `index.html` dan mengatur beberapa security headers.
+
+## Akun demo
+
+Halaman login menyediakan preset **Admin Pusat** dan **Kepala Cabang Kemang**. Pilih salah satu preset untuk mengisi kredensial demo. Kredensial demo tertanam di aplikasi untuk keperluan demonstrasi; jangan gunakan sebagai akun production.
+
+## Catatan keamanan dan batasan
+
+Proyek ini merupakan demo/prototipe akademik, bukan sistem siap menangani data operasional atau pribadi yang sensitif. Pemilihan peran membatasi tampilan dan aksi di antarmuka, tetapi bukan pengganti otorisasi server. Policy dalam `supabase/schema.sql` saat ini mengizinkan akses tabel secara luas, dan akun demo dikodekan pada aplikasi klien. Sebelum penggunaan production, terapkan autentikasi dan otorisasi server-side, policy RLS yang membatasi akses berdasarkan pengguna/cabang, serta pengelolaan kredensial yang aman.
